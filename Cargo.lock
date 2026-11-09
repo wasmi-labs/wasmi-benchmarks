@@ -3419,17 +3419,18 @@ dependencies = [
 
 [[package]]
 name = "sf-nano-core"
-version = "0.1.0"
-source = "git+https://github.com/mbbill/Silverfir-nano?tag=0.5#6d26e34c9ede64c66b8f45308fe7cea9489156b5"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1408d9a8a08fd621c6714419d090a34648c28b2d8e6ab6b2c820cfe64e9022a"
 dependencies = [
- "paste",
  "sf-nano-tracked-alloc",
 ]
 
 [[package]]
 name = "sf-nano-tracked-alloc"
-version = "0.1.0"
-source = "git+https://github.com/mbbill/Silverfir-nano?tag=0.5#6d26e34c9ede64c66b8f45308fe7cea9489156b5"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ecac49145e9b4f4c27ee4377f54666cd874b84ac7b53f7b76a4b71158676252"
 
 [[package]]
 name = "sha2"
