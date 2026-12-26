@@ -49,6 +49,8 @@ RUNTIME_LABELS = {
     "spacewasm": "SpaceWasm",
     "stitch": "Stitch (lazy)",
     "submilli-wasm": "Submilli-wasm",
+    "taut-wasmvm.interpreter": "Taut WasmVM (interpreter)",
+    "taut-wasmvm.jit": "Taut WasmVM (JIT)",
     "tinywasm": "Tinywasm",
     "toywasm": "Toywasm",
     "v8": "V8",
@@ -81,6 +83,7 @@ RUNTIME_LABELS = {
 # absent on purpose: Pulley is Wasmtime's interpreter, not one of its JITs.
 JIT_RUNTIME_IDS = {
     "silverfir-nano.jit",
+    "taut-wasmvm.jit",
     "v8",
     "wasmer.cranelift",
     "wasmer.singlepass",

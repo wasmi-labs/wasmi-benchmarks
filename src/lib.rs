@@ -71,6 +71,14 @@ pub fn vms_under_test() -> Vec<Box<dyn Runtime>> {
     rts.push(rt_fizzy::Fizzy);
     #[cfg(feature = "wasmz")]
     rts.push(rt_wasmz::Wasmz);
+    #[cfg(feature = "taut-wasmvm-jit")]
+    rts.push(rt_taut_wasmvm::TautWasmVm {
+        tier: rt_taut_wasmvm::Tier::Jit,
+    });
+    #[cfg(feature = "taut-wasmvm-interp")]
+    rts.push(rt_taut_wasmvm::TautWasmVm {
+        tier: rt_taut_wasmvm::Tier::Interp,
+    });
     rts.into_vec()
 }
 

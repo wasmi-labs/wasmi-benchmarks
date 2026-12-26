@@ -129,6 +129,8 @@ enum Highlight {
     SilverfirNano,
     #[value(name = "wasmz")]
     Wasmz,
+    #[value(name = "taut-wasmvm")]
+    TautWasmVm,
 }
 
 impl Highlight {
@@ -155,6 +157,7 @@ impl Highlight {
             Highlight::DlrWasmInterpreter => matches!(vm, VmAndConfig::DlrWasmInterpreter),
             Highlight::SilverfirNano => matches!(vm, VmAndConfig::SilverfirNano(_)),
             Highlight::Wasmz => matches!(vm, VmAndConfig::Wasmz),
+            Highlight::TautWasmVm => matches!(vm, VmAndConfig::TautWasmVm(_)),
         }
     }
 }
@@ -215,6 +218,7 @@ pub enum VmAndConfig {
     DlrWasmInterpreter,
     SilverfirNano(SilverfirNanoConfig),
     Wasmz,
+    TautWasmVm(TautWasmVmConfig),
 }
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -247,6 +251,12 @@ pub enum WasmerConfig {
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum SilverfirNanoConfig {
+    Jit,
+    Interpreter,
+}
+
+#[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub enum TautWasmVmConfig {
     Jit,
     Interpreter,
 }
@@ -287,6 +297,8 @@ impl VmAndConfig {
             Self::SilverfirNano(SilverfirNanoConfig::Jit) => "Silverfir-nano (JIT)",
             Self::SilverfirNano(SilverfirNanoConfig::Interpreter) => "Silverfir-nano (interpreter)",
             Self::Wasmz => "Wasmz",
+            Self::TautWasmVm(TautWasmVmConfig::Jit) => "Taut WasmVM (JIT)",
+            Self::TautWasmVm(TautWasmVmConfig::Interpreter) => "Taut WasmVM (interpreter)",
         }
     }
 
@@ -319,7 +331,8 @@ impl VmAndConfig {
             VmAndConfig::V8
             | VmAndConfig::Wasmer(_)
             | VmAndConfig::Wasmtime(_)
-            | VmAndConfig::SilverfirNano(SilverfirNanoConfig::Jit) => RuntimeKind::Jit,
+            | VmAndConfig::SilverfirNano(SilverfirNanoConfig::Jit)
+            | VmAndConfig::TautWasmVm(TautWasmVmConfig::Jit) => RuntimeKind::Jit,
             _ => RuntimeKind::Interpreter,
         }
     }
@@ -374,6 +387,8 @@ impl FromStr for VmAndConfig {
             "silverfir-nano.jit" => Self::SilverfirNano(SilverfirNanoConfig::Jit),
             "silverfir-nano.interpreter" => Self::SilverfirNano(SilverfirNanoConfig::Interpreter),
             "wasmz" => Self::Wasmz,
+            "taut-wasmvm.jit" => Self::TautWasmVm(TautWasmVmConfig::Jit),
+            "taut-wasmvm.interpreter" => Self::TautWasmVm(TautWasmVmConfig::Interpreter),
             _ => return Err(FromStrError::from(format!("invalid VmAndConfig: {input}"))),
         };
         Ok(vm_and_config)
