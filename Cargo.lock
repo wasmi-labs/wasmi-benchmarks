@@ -3071,6 +3071,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rt-taut-wasmvm"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "benchmark-utils",
+ "wat",
+]
+
+[[package]]
 name = "rt-tinywasm"
 version = "0.0.0"
 dependencies = [
@@ -4530,6 +4539,7 @@ dependencies = [
  "rt-spacewasm",
  "rt-stitch",
  "rt-submilli-wasm",
+ "rt-taut-wasmvm",
  "rt-tinywasm",
  "rt-toywasm",
  "rt-v8",

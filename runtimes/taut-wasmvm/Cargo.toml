@@ -1,0 +1,20 @@
+[package]
+name = "rt-taut-wasmvm"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+benchmark-utils = { workspace = true }
+anyhow = { workspace = true }
+
+[dev-dependencies]
+wat = { workspace = true }
+
+[features]
+# Native JIT execution engine (Tier-1 ARM64/AMD64 & Tier-2 Kova optimizing JIT).
+jit = []
+# Portable register-based WebAssembly interpreter.
+interp = []
