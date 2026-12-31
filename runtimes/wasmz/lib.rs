@@ -169,5 +169,6 @@ fn into_utils_val(val: Val) -> utils::Val {
         Val::I64(v) => utils::Val::I64(v),
         Val::F32(v) => utils::Val::F32(v),
         Val::F64(v) => utils::Val::F64(v),
+        _ => panic!(),
     }
 }

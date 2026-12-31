@@ -4,10 +4,10 @@ runs:
   using: 'composite' # Allows for multiple `steps`
   steps:
     - name: Install Zig
-      # Required to build wasmz-sys (libwasmz static library).
+      # Required to build wasmz-sys and zwasm-sys (static libraries); both need Zig 0.17.1.
       uses: goto-bus-stop/setup-zig@v2
       with:
-        version: 0.16.0
+        version: 0.17.1
     - name: Install Dependencies (Linux)
       if: runner.os == 'Linux'
       # - libfontconfig1-dev: required for plotters

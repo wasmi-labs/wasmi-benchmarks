@@ -1,16 +1,18 @@
 #![crate_type = "dylib"]
 #![cfg(any(feature = "jit", feature = "interp"))]
 
-// Relies on two properties of this harness: modules import functions only (zwasm cannot import a
-// memory, zwasm-rust-sdk#22) and everything runs on one thread (zwasm's engine is single-threaded
-// per process, zwasm-rust-sdk#33).
+// Relies on two properties of this harness: modules import functions only (zwasm's JIT cannot bind a
+// memory, global or table made by the host) and everything runs on one thread (zwasm's engine is
+// single-threaded per process, zwasm-rust-sdk#33).
 
 use anyhow::{anyhow, bail};
 use benchmark_utils as utils;
 use benchmark_utils::{
     ExecuteTestId, ModuleInstance, Runtime, RuntimeInstance, StartupTestId, TestId,
 };
-use zwasm_sdk::{Engine, EngineKind, ExternKind, Func, Instance, Module, Store, Val, ValType};
+use zwasm_sdk::{
+    Engine, EngineKind, Extern, ExternKind, Func, Instance, Module, Store, Val, ValType,
+};
 
 #[derive(Debug, Copy, Clone)]
 pub enum Tier {
@@ -72,9 +74,12 @@ impl Zwasm {
     fn can_run(&self, id: TestId) -> bool {
         match self.tier {
             Tier::Jit => match id {
-                // Note: zwasm's JIT aborts while compiling ffmpeg: register allocator overflow,
-                // zwasm/zwasm#487.
-                TestId::Startup(StartupTestId::Ffmpeg) => false,
+                // Note: zwasm's JIT rejects a module that imports a host function with more than 4
+                // parameters; these four import `path_open`, which has 9.
+                TestId::Startup(StartupTestId::Bz2)
+                | TestId::Startup(StartupTestId::PulldownCmark)
+                | TestId::Startup(StartupTestId::Spidermonkey)
+                | TestId::Startup(StartupTestId::Ffmpeg) => false,
                 _ => {
                     // Note: zwasm's JIT only targets `x86_64` and `aarch64`.
                     cfg!(target_arch = "x86_64") || cfg!(target_arch = "aarch64")
@@ -84,13 +89,6 @@ impl Zwasm {
                 // Note: zwasm's interpreter traps on a `loop` with block parameters
                 // (zwasm/zwasm#244).
                 TestId::Execute(ExecuteTestId::CounterParam) => false,
-                // Note: zwasm's interpreter rejects a module importing `wasi_snapshot_preview1`
-                // unless the store has a WASI host, even with the imports provided by the host
-                // (zwasm/zwasm#488).
-                TestId::Startup(StartupTestId::Bz2)
-                | TestId::Startup(StartupTestId::PulldownCmark)
-                | TestId::Startup(StartupTestId::Spidermonkey)
-                | TestId::Startup(StartupTestId::Ffmpeg) => false,
                 _ => true,
             },
         }
@@ -113,8 +111,8 @@ impl RuntimeInstance for ZwasmInstance {
     fn instantiate(&self, wasm: &[u8]) -> Box<dyn ModuleInstance> {
         let mut store = Store::new(&self.engine).expect("zwasm store");
         let module = Module::new(&mut store, wasm).expect("zwasm module");
-        let mut imports: Vec<Func> = Vec::new();
-        for import in module.imports(&store) {
+        let mut imports: Vec<Extern> = Vec::new();
+        for import in module.imports(&store).expect("zwasm imports") {
             let (module_name, name) = (import.module(), import.name());
             assert!(
                 matches!(import.kind(), ExternKind::Func),
@@ -145,7 +143,7 @@ impl RuntimeInstance for ZwasmInstance {
                 Ok(())
             })
             .expect("zwasm host func");
-            imports.push(host);
+            imports.push(host.into());
         }
         let instance =
             Instance::new_with_engine(&mut store, &module, &imports, self.tier.engine_kind())
