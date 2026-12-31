@@ -18,6 +18,9 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y libfontconfig1-dev ninja-build cmake clang libclang-dev
+        # bindgen loads the newest libclang on the runner but takes the headers of `clang`. When the
+        # two differ, toywasmx-sys fails with "unknown type name 'atomic_uint'".
+        echo "LIBCLANG_PATH=$(realpath "$(clang -print-resource-dir)/../..")" >> "$GITHUB_ENV"
     # A C compiler with `musttail` support is required for Wasm3's own Wasm tail-call support.
     - name: Install GCC 15 (Linux)
       if: runner.os == 'Linux'
