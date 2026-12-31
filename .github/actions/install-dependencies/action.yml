@@ -4,10 +4,10 @@ runs:
   using: 'composite' # Allows for multiple `steps`
   steps:
     - name: Install Zig
-      # Required to build wasmz-sys (libwasmz static library).
+      # Required to build wasmz-sys and zwasm-sys (static libraries); both need Zig 0.17.1.
       uses: goto-bus-stop/setup-zig@v2
       with:
-        version: 0.16.0
+        version: 0.17.1
     - name: Install Dependencies (Linux)
       if: runner.os == 'Linux'
       # - libfontconfig1-dev: required for plotters
@@ -18,6 +18,9 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y libfontconfig1-dev ninja-build cmake clang libclang-dev
+        # bindgen loads the newest libclang on the runner but takes the headers of `clang`. When the
+        # two differ, toywasmx-sys fails with "unknown type name 'atomic_uint'".
+        echo "LIBCLANG_PATH=$(realpath "$(clang -print-resource-dir)/../..")" >> "$GITHUB_ENV"
     # A C compiler with `musttail` support is required for Wasm3's own Wasm tail-call support.
     - name: Install GCC 15 (Linux)
       if: runner.os == 'Linux'

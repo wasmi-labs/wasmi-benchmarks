@@ -9,4 +9,4 @@ path = "lib.rs"
 [dependencies]
 benchmark-utils = { workspace = true }
 anyhow = { workspace = true }
-wasmz = { git = "https://github.com/Ray-D-Song/wasmz", tag = "v0.1.4" }
+wasmz = { git = "https://github.com/Ray-D-Song/wasmz", tag = "v0.2.2" }

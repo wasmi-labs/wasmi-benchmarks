@@ -3191,6 +3191,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rt-zwasm"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "benchmark-utils",
+ "zwasm-sdk",
+]
+
+[[package]]
 name = "rustc-demangle"
 version = "0.1.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4543,6 +4552,7 @@ dependencies = [
  "rt-wasmi-v2",
  "rt-wasmtime",
  "rt-wasmz",
+ "rt-zwasm",
  "serde_json",
  "wat",
 ]
@@ -4913,16 +4923,16 @@ dependencies = [
 
 [[package]]
 name = "wasmz"
-version = "0.1.3"
-source = "git+https://github.com/Ray-D-Song/wasmz?tag=v0.1.4#0796998b118b957d4434a0b543e5e8a1d90e9ba2"
+version = "0.2.2"
+source = "git+https://github.com/Ray-D-Song/wasmz?tag=v0.2.2#340bbee2475d20debb59439ef5db86d85d220e5b"
 dependencies = [
  "wasmz-sys",
 ]
 
 [[package]]
 name = "wasmz-sys"
-version = "0.1.3"
-source = "git+https://github.com/Ray-D-Song/wasmz?tag=v0.1.4#0796998b118b957d4434a0b543e5e8a1d90e9ba2"
+version = "0.2.2"
+source = "git+https://github.com/Ray-D-Song/wasmz?tag=v0.2.2#340bbee2475d20debb59439ef5db86d85d220e5b"
 
 [[package]]
 name = "wast"
@@ -5423,4 +5433,23 @@ dependencies = [
  "potential_utf",
  "resb",
  "serde",
+]
+
+[[package]]
+name = "zwasm-sdk"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7297e9619e1466b0d1c24fb110db8f8293a954bfe28b3a075b1442b1274ef3eb"
+dependencies = [
+ "thiserror 2.0.20",
+ "zwasm-sys",
+]
+
+[[package]]
+name = "zwasm-sys"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df773da93e51eeb0ebedc7ea0997ec9f8ba3eb42cd4b6db01e064a71591d0361"
+dependencies = [
+ "bindgen 0.72.1",
 ]
